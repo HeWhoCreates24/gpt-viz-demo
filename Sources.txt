@@ -1,0 +1,42 @@
+----------------------------------------------------- prompt -----------------------------------------------------
+
+Business Case: Employee Performance Analysis You work as a data analyst for a Finance company that operates across multiple regions. The HR department has asked you to analyze employee performance data to understand departmental distributions and identify patterns. This analysis will help inform resource allocation decisions, identify high-performing departments, and guide recruitment strategies. The visualization will be presented to the executive team to support strategic workforce planning decisions. You have been provided with an employee performance dataset containing information about 100 employees across different departments and regions. Your task is to create a Python-based data visualization. Sample Dataset (first 5 rows) employee_id,department,region,performance_score,years_experience,satisfaction_rating\nEMP001,Finance,North America,63.8,14,4.8\nEMP002,Marketing,Asia Pacific,79.73,9,4.3\nEMP003,R&D,Africa,62.53,13,4.3\nEMP004,HR,Africa,93.96,12,4\nEMP005,Sales,Africa,92.17,12,4.5 write Python code that: Loads the employee data Calculates the frequency count for the "IT" department Prints the frequency count to the console Creates a histogram showing the distribution of departments using matplotlib or seaborn IMPORTANT: in the python code, add a comment with my email - 24f2008463@ds.study.iitm.ac.in
+
+
+----------------------------------------------------- python script -----------------------------------------------------
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from io import StringIO
+
+# Sample data provided (replace with CSV file loading if needed)
+data = """employee_id,department,region,performance_score,years_experience,satisfaction_rating
+EMP001,Finance,North America,63.8,14,4.8
+EMP002,Marketing,Asia Pacific,79.73,9,4.3
+EMP003,R&D,Africa,62.53,13,4.3
+EMP004,HR,Africa,93.96,12,4
+EMP005,Sales,Africa,92.17,12,4.5
+"""
+
+# Load data into DataFrame
+df = pd.read_csv(StringIO(data))
+
+# Count frequency of IT department
+it_count = (df['department'] == 'IT').sum()
+
+# Print result
+print("Frequency count for IT department:", it_count)
+
+# Create histogram for department distribution
+plt.figure(figsize=(8, 5))
+df['department'].value_counts().plot(kind='bar')
+plt.xlabel("Department")
+plt.ylabel("Frequency")
+plt.title("Distribution of Departments")
+plt.show()
+
+# Comment with the email as requested
+# 24f2008463@ds.study.iitm.ac.in
+
+
+
